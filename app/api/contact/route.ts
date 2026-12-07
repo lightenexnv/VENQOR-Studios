@@ -72,7 +72,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const senderEmail = process.env.BREVO_SENDER_EMAIL || "contact@venqor.com";
+    const senderEmail = process.env.BREVO_SENDER_EMAIL || "contact@venqor.online";
     const senderName = process.env.BREVO_SENDER_NAME || "VENQOR Studios";
     const ownerEmail = process.env.BREVO_OWNER_EMAIL || "venqorstudios@gmail.com";
 
