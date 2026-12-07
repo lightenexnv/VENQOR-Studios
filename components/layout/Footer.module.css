@@ -1,5 +1,5 @@
 .footer {
-  padding-top: 90px;
+  padding-top: 24px;
   overflow: hidden;
 }
 .block {
@@ -11,7 +11,7 @@
   border-radius: 8px;
   background: var(--dark);
   color: var(--white);
-  padding: 125px 40px 130px;
+  padding: 64px 40px 90px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -279,17 +279,23 @@
 /* ---------- tablet ---------- */
 @media (max-width: 1199.98px) {
   .footer {
-    padding-top: 60px;
+    padding-top: 20px;
   }
   .content {
-    padding: 70px 30px;
+    padding: 48px 30px 60px;
   }
   .grid {
-    grid-template-columns: 1fr 1fr;
-    min-height: 745px;
+    grid-template-columns: 1.1fr 0.75fr 0.95fr;
+    column-gap: 24px;
+    min-height: 0;
   }
   .colLeft {
-    padding: 11px 0 40px;
+    width: auto;
+    padding: 11px 0 20px;
+  }
+  .colRight {
+    width: auto;
+    justify-self: stretch;
   }
   .colLeft > .newsletter {
     margin-bottom: 50px;
@@ -308,10 +314,10 @@
 /* ---------- phone ---------- */
 @media (max-width: 809.98px) {
   .footer {
-    padding-top: 40px;
+    padding-top: 16px;
   }
   .content {
-    padding: 35px 25px 40px;
+    padding: 30px 25px 36px;
   }
   .grid {
     grid-template-columns: 1fr;
