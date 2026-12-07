@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LOGO_URL = "https://www.venqor.online/assets/brand/favicon.png";
 
 function escapeHtml(value: string): string {
   return value
@@ -10,6 +11,59 @@ function escapeHtml(value: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function renderEmailLayout(opts: { eyebrow: string; bodyHtml: string }): string {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VENQOR Studios</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f4f4;width:100%;margin:0;padding:24px 12px;">
+    <tr>
+      <td align="center" style="padding:0;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e5e5;">
+          <!-- Compact Dark Hero Header -->
+          <tr>
+            <td style="background-color:#111111;background-image:linear-gradient(135deg,#09090b 0%,#1a1a1a 60%,#111111 100%);padding:28px 32px;height:132px;vertical-align:middle;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="vertical-align:middle;width:52px;">
+                    <img src="${LOGO_URL}" width="42" height="42" alt="VENQOR Studios" style="display:block;width:42px;height:42px;border-radius:10px;border:1px solid #27272a;" />
+                  </td>
+                  <td style="vertical-align:middle;padding-left:14px;">
+                    <div style="font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:20px;line-height:24px;font-weight:700;letter-spacing:0.14em;color:#ffffff;text-transform:uppercase;">
+                      VENQOR <span style="font-weight:400;color:#d4d4d8;">Studios</span>
+                    </div>
+                    <div style="margin-top:6px;font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;line-height:14px;letter-spacing:0.12em;color:#a1a1aa;text-transform:uppercase;">
+                      ${escapeHtml(opts.eyebrow)}
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Main Body -->
+          <tr>
+            <td style="padding:32px;background-color:#ffffff;color:#1a1a1a;font-size:15px;line-height:1.65;">
+              ${opts.bodyHtml}
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td style="padding:16px 32px;background-color:#f4f4f4;border-top:1px solid #e5e5e5;font-size:12px;line-height:18px;color:#666666;">
+              VENQOR Studios &middot; <a href="https://www.venqor.online" style="color:#1a1a1a;text-decoration:none;">www.venqor.online</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
 
 async function sendBrevoEmail(
@@ -83,8 +137,32 @@ export async function POST(req: Request) {
 
     const extraText = extraEntries.map(([k, v]) => `${k}: ${String(v).trim()}`).join("\n");
     const extraHtml = extraEntries
-      .map(([k, v]) => `<p><strong>${escapeHtml(k)}:</strong> ${escapeHtml(String(v).trim())}</p>`)
+      .map(
+        ([k, v]) =>
+          `<tr><td style="padding:8px 0;border-top:1px solid #eeeeee;"><strong>${escapeHtml(k)}:</strong> ${escapeHtml(String(v).trim())}</td></tr>`
+      )
       .join("");
+
+    const ownerBodyHtml = `
+      <h2 style="margin:0 0 16px;font-size:18px;line-height:24px;color:#111111;">New Project Inquiry</h2>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;">
+        <tr>
+          <td style="padding:8px 0;"><strong>Name:</strong> ${escapeHtml(rawName || "(not provided)")}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0;border-top:1px solid #eeeeee;"><strong>Email:</strong> <a href="mailto:${escapeHtml(rawEmail)}" style="color:#111111;">${escapeHtml(rawEmail)}</a></td>
+        </tr>
+        <tr>
+          <td style="padding:12px 0 4px;border-top:1px solid #eeeeee;">
+            <strong>Message:</strong><br/>
+            <div style="margin-top:8px;padding:14px 16px;background-color:#f4f4f4;border-radius:8px;color:#1a1a1a;">
+              ${escapeHtml(rawMessage).replace(/\n/g, "<br/>")}
+            </div>
+          </td>
+        </tr>
+        ${extraHtml}
+      </table>
+    `;
 
     const ownerSent = await sendBrevoEmail(apiKey, {
       sender: { name: senderName, email: senderEmail },
@@ -101,15 +179,10 @@ export async function POST(req: Request) {
       ]
         .filter(Boolean)
         .join("\n"),
-      htmlContent: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #111; line-height: 1.6;">
-          <h2 style="margin: 0 0 16px;">New Project Inquiry</h2>
-          <p><strong>Name:</strong> ${escapeHtml(rawName || "(not provided)")}</p>
-          <p><strong>Email:</strong> ${escapeHtml(rawEmail)}</p>
-          <p><strong>Message:</strong><br/>${escapeHtml(rawMessage).replace(/\n/g, "<br/>")}</p>
-          ${extraHtml}
-        </div>
-      `,
+      htmlContent: renderEmailLayout({
+        eyebrow: "New Website Inquiry",
+        bodyHtml: ownerBodyHtml,
+      }),
     });
 
     if (!ownerSent) {
@@ -123,6 +196,13 @@ export async function POST(req: Request) {
     }
 
     const greetingName = rawName || "there";
+    const visitorBodyHtml = `
+      <p style="margin:0 0 16px;">Hi ${escapeHtml(greetingName)},</p>
+      <p style="margin:0 0 16px;">Thank you for reaching out to <strong>VENQOR Studios</strong>. Your inquiry has reached our team, and we&apos;re reviewing your message now.</p>
+      <p style="margin:0 0 24px;">You&apos;ll hear back from us soon with next steps.</p>
+      <p style="margin:0;">Warm regards,<br/><strong>VENQOR Studios</strong><br/><a href="https://www.venqor.online" style="color:#111111;">www.venqor.online</a></p>
+    `;
+
     await sendBrevoEmail(apiKey, {
       sender: { name: senderName, email: senderEmail },
       to: [{ email: rawEmail, name: displayName }],
@@ -138,14 +218,10 @@ export async function POST(req: Request) {
         "VENQOR Studios",
         "https://www.venqor.online",
       ].join("\n"),
-      htmlContent: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #111; line-height: 1.65; max-width: 560px;">
-          <p>Hi ${escapeHtml(greetingName)},</p>
-          <p>Thank you for reaching out to <strong>VENQOR Studios</strong>. Your inquiry has reached our team, and we&apos;re reviewing your message now.</p>
-          <p>You&apos;ll hear back from us soon with next steps.</p>
-          <p style="margin-top: 24px;">Warm regards,<br/><strong>VENQOR Studios</strong><br/><a href="https://www.venqor.online" style="color: #111;">www.venqor.online</a></p>
-        </div>
-      `,
+      htmlContent: renderEmailLayout({
+        eyebrow: "Inquiry Confirmation",
+        bodyHtml: visitorBodyHtml,
+      }),
     });
 
     return NextResponse.json({ ok: true, message: "Inquiry sent." });
