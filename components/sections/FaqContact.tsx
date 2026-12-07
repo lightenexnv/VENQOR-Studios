@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { SITE } from "@/content/site";
 import FillButton from "@/components/ui/FillButton";
-import { isEmail, submitWeb3Form } from "@/lib/web3forms";
+import { isEmail } from "@/lib/web3forms";
 import styles from "./FaqContact.module.css";
 
 function Arrow() {
@@ -57,19 +57,32 @@ function StartProject() {
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!valid || status === "sending") return;
-    // honeypot: bots tick the hidden box, humans never see it
-    if ((e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked) return;
+    const botcheck = Boolean((e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked);
+    if (botcheck) return;
     setStatus("sending");
-    const res = await submitWeb3Form(
-      { name: form.name || "(not provided)", email: form.email, message: form.message, replyto: form.email },
-      { subject: `New project enquiry — ${form.name || form.email}` }
-    );
-    if (res.ok) {
-      setStatus("sent");
-      setForm({ name: "", email: "", message: "" });
-    } else {
+    setError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          botcheck,
+        }),
+      });
+      const res = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string };
+      if (response.ok && res.ok) {
+        setStatus("sent");
+        setForm({ name: "", email: "", message: "" });
+      } else {
+        setStatus("error");
+        setError(res.message || "Unable to send your message right now. Please try again.");
+      }
+    } catch {
       setStatus("error");
-      setError(res.message);
+      setError("Network error — please check your connection and try again.");
     }
   };
 
