@@ -2,6 +2,7 @@
 
 import { SITE } from "@/content/site";
 import Scramble from "@/components/ui/Scramble";
+import FillButton from "@/components/ui/FillButton";
 import WordSphere from "@/components/fx/WordSphere";
 import { useBreakpoint } from "@/lib/useBreakpoint";
 import styles from "./About.module.css";
@@ -31,10 +32,15 @@ export default function About() {
             <div className={styles.image}>
               <img src={a.image} alt="" loading="lazy" />
             </div>
-            <p className={`t-body ${styles.body}`}>
-              <span className={styles.indent} aria-hidden />
-              {a.body.join("")}
-            </p>
+            <div className={styles.bodyWrap}>
+              <p className={`t-body ${styles.body}`}>
+                <span className={styles.indent} aria-hidden />
+                {a.body.join("")}
+              </p>
+              <FillButton href={a.ctaHref} tone="dark" className={styles.cta}>
+                {a.cta}
+              </FillButton>
+            </div>
           </div>
           <div className={styles.stack}>
             <h3 className={`t-caps ${styles.stackTitle}`}>{a.stackTitle}</h3>

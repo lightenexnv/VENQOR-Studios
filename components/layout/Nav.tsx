@@ -1,41 +1,113 @@
 "use client";
 
 /**
- * Fixed header: logo (left), centered links (desktop), burger (right).
+ * Fixed header: logo (left), centered links (desktop) with Services dropdown, burger (right).
  * Logo + links use mix-blend-mode: difference so they read on light and dark sections.
- * The burger opens a slide-in panel with large links, address and socials.
+ * The burger opens a slide-in panel with large links, services list, address and socials.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { SITE } from "@/content/site";
+import { SERVICE_PAGES } from "@/content/services";
 import RollLink from "@/components/ui/RollLink";
 import styles from "./Nav.module.css";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setServicesOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, []);
 
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    setMobileServicesOpen(false);
+  };
+
+  const openServicesMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServicesMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 140);
+  };
 
   return (
     <>
-      <a href="/#home" className={styles.logo} aria-label={`${SITE.brand} — home`}>
+      <Link href="/#home" className={styles.logo} aria-label={`${SITE.brand} — home`}>
         <img src={SITE.logo} alt="" width={30} height={41} />
-      </a>
+      </Link>
 
       <nav className={styles.links} aria-label="Primary">
-        {SITE.nav.map((l) => (
+        {SITE.nav.slice(0, 2).map((l) => (
+          <RollLink key={l.href} href={l.href} className={styles.link} labelClassName="t-17">
+            {l.label}
+          </RollLink>
+        ))}
+
+        <div
+          className={styles.dropdownTriggerWrap}
+          onMouseEnter={openServicesMenu}
+          onMouseLeave={scheduleCloseServicesMenu}
+        >
+          <RollLink
+            href="/services"
+            className={styles.link}
+            labelClassName="t-17"
+            onClick={() => setServicesOpen(false)}
+          >
+            Services
+          </RollLink>
+        </div>
+
+        {SITE.nav.slice(2).map((l) => (
           <RollLink key={l.href} href={l.href} className={styles.link} labelClassName="t-17">
             {l.label}
           </RollLink>
         ))}
       </nav>
+
+      {servicesOpen && (
+        <div
+          className={styles.servicesDropdown}
+          role="region"
+          aria-label="Services menu"
+          onMouseEnter={openServicesMenu}
+          onMouseLeave={scheduleCloseServicesMenu}
+        >
+          <div className={styles.dropdownHeader}>
+            <Link href="/services" className={`t-13 ${styles.dropdownAll}`} onClick={() => setServicesOpen(false)}>
+              All Services Hub &rarr;
+            </Link>
+          </div>
+          <ul className={styles.dropdownGrid}>
+            {SERVICE_PAGES.map((svc) => (
+              <li key={svc.slug}>
+                <Link
+                  href={`/services/${svc.slug}`}
+                  className={styles.dropdownItem}
+                  onClick={() => setServicesOpen(false)}
+                >
+                  <span className="t-13">{svc.navLabel}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className={`${styles.menuWrap} ${open ? styles.isOpen : ""}`}>
         <AnimatePresence>
@@ -52,7 +124,45 @@ export default function Nav() {
               aria-label="Menu"
             >
               <div className={styles.panelLinks}>
-                {SITE.nav.map((l) => (
+                {SITE.nav.slice(0, 2).map((l) => (
+                  <RollLink key={l.href} href={l.href} labelClassName="t-28" onClick={close}>
+                    {l.label}
+                  </RollLink>
+                ))}
+
+                <div className={styles.panelServicesBlock}>
+                  <div className={styles.panelServicesHead}>
+                    <RollLink href="/services" labelClassName="t-28" onClick={close}>
+                      Services
+                    </RollLink>
+                    <button
+                      type="button"
+                      className={`t-13 ${styles.panelToggle}`}
+                      aria-expanded={mobileServicesOpen}
+                      onClick={() => setMobileServicesOpen((v) => !v)}
+                    >
+                      {mobileServicesOpen ? "[−]" : "[+]"}
+                    </button>
+                  </div>
+                  {mobileServicesOpen && (
+                    <ul className={styles.panelServicesList}>
+                      <li>
+                        <Link href="/services" className="t-13" onClick={close}>
+                          All Services
+                        </Link>
+                      </li>
+                      {SERVICE_PAGES.map((svc) => (
+                        <li key={svc.slug}>
+                          <Link href={`/services/${svc.slug}`} className="t-13" onClick={close}>
+                            {svc.navLabel}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {SITE.nav.slice(2).map((l) => (
                   <RollLink key={l.href} href={l.href} labelClassName="t-28" onClick={close}>
                     {l.label}
                   </RollLink>

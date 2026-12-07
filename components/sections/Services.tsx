@@ -3,10 +3,11 @@
 /**
  * Services [02]
  * Desktop: staggered pills; hovering one closes a dark shutter over it and the cursor
- *          becomes a floating image card.
- * Tablet/phone: the same pills become an accordion with a long description + image.
+ *          becomes a floating image card. Clicking navigates to the service page.
+ * Tablet/phone: the same pills become an accordion with a long description + image + link.
  */
 import { useState } from "react";
+import Link from "next/link";
 import { SITE } from "@/content/site";
 import SectionHeading from "@/components/blocks/SectionHeading";
 import styles from "./Services.module.css";
@@ -28,7 +29,12 @@ export default function Services() {
   return (
     <section id="services" className={styles.section}>
       <div className={`container ${styles.container}`}>
-        <SectionHeading label={s.label} number={s.number} />
+        <div className={styles.headRow}>
+          <SectionHeading label={s.label} number={s.number} />
+          <Link href="/services" className={`t-13 ${styles.viewAll}`}>
+            [VIEW ALL SERVICES &rarr;]
+          </Link>
+        </div>
         <ul className={styles.list}>
           {s.items.map((item, i) => {
             const isOpen = open === i;
@@ -36,7 +42,7 @@ export default function Services() {
             return (
               <li key={item.title} className={`${styles.row} ${styles[item.align]}`}>
                 {/* desktop pill */}
-                <div className={styles.card} data-cursor="image" data-cursor-src={item.image}>
+                <Link href={item.href} className={styles.card} data-cursor="image" data-cursor-src={item.image}>
                   <span className={styles.shutter} aria-hidden />
                   {titleFirst ? (
                     <>
@@ -49,7 +55,7 @@ export default function Services() {
                       <h3 className={`t-84 ${styles.title}`}>{item.title}</h3>
                     </>
                   )}
-                </div>
+                </Link>
 
                 {/* tablet / phone accordion */}
                 <div className={`${styles.acc} ${isOpen ? styles.accOpen : ""}`}>
@@ -67,7 +73,12 @@ export default function Services() {
                   <div id={`svc-${i}`} className={styles.accBody} hidden={!isOpen}>
                     <p className={`t-13 ${styles.accSub}`}>{item.text}</p>
                     <div className={styles.accRow}>
-                      <p className={`t-body ${styles.accText}`}>{item.long}</p>
+                      <div className={styles.accCopy}>
+                        <p className={`t-body ${styles.accText}`}>{item.long}</p>
+                        <Link href={item.href} className={`t-13 ${styles.accLink}`}>
+                          Explore {item.title} &rarr;
+                        </Link>
+                      </div>
                       <img src={item.image} alt="" className={styles.accImg} loading="lazy" />
                     </div>
                   </div>

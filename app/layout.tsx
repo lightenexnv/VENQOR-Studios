@@ -76,10 +76,16 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/assets/brand/favicon.png", type: "image/png" },
-      { url: "/favicon.ico" },
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48" },
+      { url: "/assets/brand/favicon-32x32.png", type: "image/png", sizes: "32x32" },
+      { url: "/assets/brand/favicon-16x16.png", type: "image/png", sizes: "16x16" },
+      { url: "/assets/brand/favicon.png", type: "image/png", sizes: "64x64" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
     ],
-    apple: "/assets/brand/apple-touch-icon.png",
+    apple: [
+      { url: "/assets/brand/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: { url: "/favicon.ico", type: "image/x-icon" },
   },
 };
 
@@ -101,8 +107,9 @@ function jsonLd() {
     email: SITE.contact.email,
     foundingDate: "2024",
     founders: [
-      { "@type": "Person", name: "Neil Verma", jobTitle: "Co-Founder — Head of Development" },
-      { "@type": "Person", name: "Yojasvi Choudhary", jobTitle: "Co-Founder — Head of Marketing" },
+      { "@type": "Person", name: "Neil Verma", jobTitle: "CEO & Founder — Owner" },
+      // DISABLED 2026-12-08 — re-enable with one instruction: Re-enable Yojasvi Choudhary as Head of Marketing
+      // { "@type": "Person", name: "Yojasvi Choudhary", jobTitle: "Co-Founder — Head of Marketing" },
     ],
     areaServed: ["India", "Germany", "United States"],
     knowsAbout: [
@@ -113,9 +120,13 @@ function jsonLd() {
       "Next.js",
       "Flutter",
       "Swift",
-      "iOS App Development",
+      "iOS & Android App Development",
       "E-Commerce",
-      "Portfolio Websites",
+      "Video Editing & Motion Graphics",
+      "AI Product Photography",
+      "Digital Marketing & SEO",
+      "Meta Ads",
+      "AI & Business Automation",
     ],
   };
 

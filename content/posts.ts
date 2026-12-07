@@ -201,7 +201,7 @@ export const POSTS: Post[] = [
     slug: "ai-search-ready-website",
     title: "Make Your Website AI-Search Ready",
     excerpt:
-      "Google and AI search now answer before they send clicks. Learn how clean semantics, structured data, and fast pages make your site understandable — without buying an SEO package.",
+      "Google and AI search now answer before they send clicks. Learn how clean semantics, structured data, and fast pages make your site understandable from day one.",
     image: `${A}/insights/post-3.svg`,
     category: "Search & AI",
     readTime: "8 min read",

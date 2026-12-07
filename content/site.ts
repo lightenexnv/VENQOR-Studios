@@ -7,14 +7,35 @@
 
 const A = "/assets";
 
+// DISABLED 2026-12-08 — re-enable with one instruction: Re-enable Yojasvi Choudhary as Head of Marketing
+export const DISABLED_TEAM_MEMBERS = {
+  yojasviChoudhary: {
+    phoneEntry: { label: "Yojasvi Choudhary", value: "+91 70739 99605", href: "tel:+917073999605" },
+    founderProfile: {
+      name: "Yojasvi Choudhary",
+      role: "Co-Founder \u2014 Head of Marketing",
+      rolePill: "HEAD OF MARKETING",
+      teamPill: "MARKETING & CARE TEAMS",
+      focus: "Head of Marketing \u00B7 Growth & Operations",
+      desc: "Directs our marketing, brand strategy, and client maintenance teams. Leads market positioning, performance marketing, SEO infrastructure, and long-term care operations to turn digital products into scalable brands.",
+      image: `${A}/founders/yojasvi.png`,
+      skills: ["Marketing Strategy", "Growth Marketing", "Brand Positioning", "Maintenance Team", "SEO Infrastructure", "Client Operations"],
+      phone: "+91 70739 99605",
+      phoneHref: "tel:+917073999605",
+      portfolio: "Start a Project",
+      portfolioHref: "#contact",
+    },
+  },
+} as const;
+
 export const SITE = {
   brand: "VENQOR Studios",
   shortBrand: "VENQOR",
-  domain: "https://venqor.online",
+  domain: "https://www.venqor.online",
   meta: {
-    title: "VENQOR Studios \u2014 3D Websites & Apps That Grow Your Business",
+    title: "VENQOR Studios \u2014 Digital Development, Creative & Growth Partner",
     description:
-      "VENQOR Studios is a professional digital development company. Our dedicated developer, testing, maintenance, and marketing teams build high-performance 3D websites, MERN platforms, and mobile apps with end-to-end support.",
+      "VENQOR Studios is a digital development, creative production, and business growth company. Our developer, QA testing, creative, marketing, and AI automation teams build websites, apps, video, SEO, and automated systems.",
     keywords: [
       "VENQOR Studios",
       "VENQOR",
@@ -27,10 +48,16 @@ export const SITE = {
       "e-commerce",
       "Shopify",
       "portfolio websites",
-      "SEO ready websites",
+      "SEO services",
       "AI search",
       "WebGL",
       "Three.js",
+      "video editing",
+      "motion graphics",
+      "AI product photography",
+      "digital marketing",
+      "Meta Ads",
+      "AI automation",
     ],
   },
   logo: `${A}/brand/logo-m.svg`,
@@ -49,20 +76,29 @@ export const SITE = {
     email: "contact@venqor.com",
     emailHref: "mailto:contact@venqor.com",
     phones: [
-      { label: "Yojasvi Choudhary", value: "+91 70739 99605", href: "tel:+917073999605" },
+      // DISABLED 2026-12-08 — re-enable with one instruction (see DISABLED_TEAM_MEMBERS.yojasviChoudhary.phoneEntry)
       { label: "Neil Verma", value: "+91 93066 28339", href: "tel:+919306628339" },
     ],
     // Keep address as region line — no single street address public yet
     address: "India \u2014 working worldwide",
     addressHref: "https://maps.google.com/?q=India",
-    phone: "+91 70739 99605",
-    phoneHref: "tel:+917073999605",
+    phone: "+91 93066 28339",
+    phoneHref: "tel:+919306628339",
     bookCallHref: "/#contact",
   },
 
   socials: [
-    // Real profiles will be added later — keep placeholders hidden until then.
-    // Do not link to generic dribbble.com / etc.
+    {
+      label: "Venqor Studios on Instagram",
+      href: "https://www.instagram.com/venqorstudios/",
+      icon: `${A}/footer/icon-4.svg`,
+    },
+    {
+      // PLACEHOLDER_YOUTUBE_URL: exact Venqor Studios YouTube channel URL could not be verified from the repo; replace when confirmed.
+      label: "Venqor Studios on YouTube (URL placeholder)",
+      href: "https://www.youtube.com/",
+      icon: `${A}/footer/youtube.svg`,
+    },
   ] as { label: string; href: string; icon: string }[],
 
   manager: {
@@ -80,7 +116,7 @@ export const SITE = {
   },
 
   hero: {
-    tagline: "WE BUILD WEBSITES THAT MOVE \u2014 AND BUSINESSES THAT GROW",
+    tagline: "DIGITAL DEVELOPMENT, CREATIVE PRODUCTION & GROWTH SYSTEMS THAT SCALE",
     ribbon: [1, 2, 3, 4, 5].map((n) => `${A}/hero/ribbon-${n}.jpg`),
     dots: `${A}/hero/dots.svg`,
     bookTitle: ["Start", "a Project"] as [string, string],
@@ -92,14 +128,14 @@ export const SITE = {
   about: {
     number: "[01]",
     statement:
-      "We build fast, 3D-ready websites and apps that make your business look premium \u2014 and rank higher on Google and AI search",
+      "We build fast, 3D-ready websites and apps that make your business look premium \u2014 and rank higher on Google",
     more: "[MORE ABOUT US]",
     image: `${A}/about/about.jpg`,
     body: [
-      "VENQOR Studios is a full-service digital development company. Headed by Neil Verma (Head of Development) and Yojasvi Choudhary (Head of Marketing), our specialized developer, testing, maintenance, and marketing teams work as one unified unit \u2014 delivering enterprise-grade builds with agile ownership. ",
-      "We build and maintain every digital solution: immersive 3D experiences, scalable web applications, robust e-commerce, and native mobile apps. Our dedicated development and QA testing teams build with precision, while our ongoing maintenance team ensures continuous uptime, speed, and feature growth after launch. ",
-      "Every build is SEO-compatible by default: clean architecture, validated code, and high Core Web Vitals that Google and AI search reward. As a professional development provider, we turn complex technical requirements into high-converting products.",
+      "Full-stack development, creative production, digital marketing, and AI automation \u2014 engineered by one unified team to scale your business.",
     ],
+    cta: "Start a Project",
+    ctaHref: "#contact",
     stackTitle: "Our Stack",
     stack: [
       "Three.js",
@@ -139,20 +175,23 @@ export const SITE = {
         text: "Immersive 3D, WebGL, motion that converts.",
         image: `${A}/services/3d-interactive.svg`,
         align: "left",
+        href: "/services/website-development",
       },
       {
         title: "Static & Dynamic Websites",
-        long: "Static for speed, dynamic for flexibility, headless when you need to scale. Built by our web development team with modern architectures, verified by our testing team, and structured for easy management from day one.",
+        long: "Static for speed, dynamic for flexibility, headless when you need to scale — including corporate sites, SaaS platforms, custom web apps, and business dashboards built by our web development and QA testing teams.",
         text: "Fast, modern, headless-ready sites for any scale.",
         image: `${A}/services/static-dynamic.svg`,
         align: "center",
+        href: "/services/website-development",
       },
       {
         title: "E-Commerce Platforms",
-        long: "Full e-commerce builds with clean product systems, secure checkout, and seamless inventory. Our development team builds the store, and our maintenance team provides ongoing care, updates, and speed optimization as your sales scale.",
+        long: "Full e-commerce builds with clean product systems, payment gateway integration, and seamless inventory. Our development team builds the store, and our maintenance team provides ongoing care, updates, and speed optimization as your sales scale.",
         text: "Stores that sell \u2014 and stay fast at scale.",
         image: `${A}/services/ecommerce.svg`,
         align: "right",
+        href: "/services/website-development",
       },
       {
         title: "Portfolio Websites",
@@ -160,20 +199,55 @@ export const SITE = {
         text: "Portfolios that make people remember you.",
         image: `${A}/services/portfolio.svg`,
         align: "center",
+        href: "/services/website-development",
       },
       {
         title: "App Development",
-        long: "Native-quality apps with Flutter and Swift. Our mobile development and QA testing teams build, test across devices, and publish to the App Store and Play Store, followed by dedicated post-launch support and maintenance.",
-        text: "iOS & cross-platform apps, shipped to store.",
+        long: "Android, iOS, and cross-platform apps built with Flutter and Swift for customers, businesses, and admin teams — complete with backend APIs, store deployment, and dedicated post-launch maintenance.",
+        text: "iOS, Android & cross-platform apps, shipped to store.",
         image: `${A}/services/app-development.svg`,
         align: "left",
+        href: "/services/mobile-app-development",
       },
       {
         title: "Launch, Scale & Care",
-        long: "Complete lifecycle support by a professional development company. Our QA testing team verifies every release, our maintenance team manages continuous hosting and security, and our marketing team ensures organic search readiness for Google and AI search.",
+        long: "Complete lifecycle support: backend & database integration, hosting configuration, QA testing, continuous maintenance, and technical SEO foundations so your platform stays fast, secure, and reliable.",
         text: "From development to deployment \u2014 and long after.",
         image: `${A}/services/launch-care.svg`,
         align: "center",
+        href: "/services/website-development",
+      },
+      {
+        title: "Video, Motion & Animation",
+        long: "Instagram Reels, YouTube, educational, podcast, and documentary-style video editing alongside 2D/3D animation, motion graphics, explainer videos, and AI-assisted video production.",
+        text: "Video editing, 2D/3D motion & ad creatives.",
+        image: `${A}/services/motion-3d.jpg`,
+        align: "right",
+        href: "/services/video-editing",
+      },
+      {
+        title: "AI Product Photography",
+        long: "Photorealistic product photography, lifestyle imagery, product showcase videos, and cinematic AI-generated product commercials engineered to look like studio-grade production.",
+        text: "Photorealistic shoots & cinematic product commercials.",
+        image: `${A}/services/content-art.jpg`,
+        align: "center",
+        href: "/services/ai-product-photography",
+      },
+      {
+        title: "Digital Marketing & SEO",
+        long: "Full-funnel digital marketing: website, local, technical, and social media SEO, Instagram and social account management, content strategy, Meta Ads, and lead generation.",
+        text: "SEO, social media management & Meta Ads.",
+        image: `${A}/services/brand-strategy.jpg`,
+        align: "left",
+        href: "/services/digital-marketing",
+      },
+      {
+        title: "AI & Business Automation",
+        long: "Custom AI agents and automated workflows for content and video pipelines, competitor monitoring, customer inquiry capture, CRM sync, and automated reporting.",
+        text: "Custom AI agents, content pipelines & CRM automation.",
+        image: `${A}/services/web-design.jpg`,
+        align: "center",
+        href: "/services/ai-automation",
       },
     ] as const,
   },
@@ -181,16 +255,32 @@ export const SITE = {
   works: {
     number: "[03]",
     label: "Featured Work",
-    count: "05",
+    count: "06",
     viewAll: "[VIEW ALL]",
     intro:
-      "Real projects, real outcomes. Every build shows the brief, the system we created, and the impact \u2014 problem \u2192 approach \u2192 result. Explore live sites across e-commerce, portfolios, and business websites.",
+      "Real projects, real outcomes. Led by Kapstitch Online — our primary B2B website built end-to-end with SEO by VENQOR — alongside live store, e-commerce, and portfolio builds.",
     metrics: [
       { value: "25+", label: "Websites Delivered", text: "Websites shipped across industries and countries." },
       { value: "15+", label: "Portfolios Built", text: "Portfolios for founders, creators, and well-known names." },
       { value: "5+", label: "Stores Under Care", text: "E-commerce stores live with ongoing maintenance and growth." },
     ],
     projects: [
+      {
+        slug: "kapstitch-online",
+        title: "Kapstitch Online — B2B Website (End-to-End & SEO by VENQOR)",
+        href: "https://www.kapstitch.online/",
+        tags: ["Primary Showcase", "B2B Website", "End-to-End + SEO"],
+        images: [`${A}/services/web-development.jpg`, `${A}/services/brand-strategy.jpg`],
+        ratio: 900 / 1440,
+      },
+      {
+        slug: "nath-interiors",
+        title: "Nath Interiors — Paint & Interior Materials, Jagadhri",
+        href: "https://www.nathinteriors.store/",
+        tags: ["Store Website", "Paints, HPL & Interiors"],
+        images: [`${A}/works/nath-interiors-1.jpg`, `${A}/works/nath-interiors-2.jpg`],
+        ratio: 900 / 1440,
+      },
       {
         slug: "morpho-water",
         title: "MORPHO, Natural Spring Water",
@@ -213,14 +303,6 @@ export const SITE = {
         href: "https://www.neilverma.world/",
         tags: ["Portfolio", "3D Website"],
         images: [`${A}/works/neilverma-1.jpg`, `${A}/works/neilverma-2.jpg`],
-        ratio: 900 / 1440,
-      },
-      {
-        slug: "nath-paint-house",
-        title: "Nath Paint House",
-        href: "https://nath-paint-house.vercel.app/",
-        tags: ["Business Website", "Dynamic"],
-        images: [`${A}/works/nath-1.jpg`, `${A}/works/nath-2.jpg`],
         ratio: 900 / 1440,
       },
       {
@@ -345,16 +427,16 @@ export const SITE = {
           "From idea to live product, VENQOR handled design and build with clarity. The site is fast, visually stunning, and ready to scale — exactly what we needed to stand out and convert visitors into clients.",
       },
       {
-        name: "Client \u2014 Business Website",
-        role: "Nath Paint House \u00B7 Business Website \u00B7 Dynamic",
+        name: "Client \u2014 Interior Materials & Paint Store",
+        role: "Nath Interiors \u00B7 Jagadhri Showroom \u00B7 Store Website",
         mark: `${A}/testimonials/mark-4.svg`,
-        project: "Nath Paint House",
+        project: "Nath Interiors",
         initial: "N",
-        site: "https://nath-paint-house.vercel.app/",
-        preview: `${A}/works/nath-1.jpg`,
+        site: "https://www.nathinteriors.store/",
+        preview: `${A}/works/nath-interiors-1.jpg`,
         year: "2025",
         quote:
-          "Our business website finally does its job \u2014 clear services, easy contact, and a structure our customers understand. The build was on time and the site is effortless to update.",
+          "Our showroom website clearly presents our paints, textures, POP, HPL/ACP sheets, and waterproofing solutions with easy customer contact. The build was on time and effortless to update.",
       },
     ],
   },
@@ -380,7 +462,7 @@ export const SITE = {
       },
       {
         title: "Make Your Website AI-Search Ready",
-        text: "Google and AI search now answer before they send clicks. Learn how clean semantics, structured data, and fast pages make your site understandable \u2014 without buying an SEO package.",
+        text: "Google and AI search now answer before they send clicks. Learn how clean semantics, structured data, and fast pages make your site understandable from day one.",
         image: `${A}/insights/post-3.svg`,
         href: "/blog/ai-search-ready-website",
       },
@@ -390,38 +472,25 @@ export const SITE = {
   founders: {
     number: "[07]",
     label: "Founders & Leadership",
-    tagline: "Executive leadership, specialized teams. From technical architecture and testing to full-scale market growth.",
+    tagline: "Executive leadership, unified teams. From technical architecture and creative production to full-scale business growth.",
     subtext:
-      "VENQOR Studios combines strategic leadership with specialized developer, testing, maintenance, and marketing teams. Neil Verma heads engineering and technical execution; Yojasvi Choudhary heads marketing, brand strategy, and client operations. Direct leadership with complete team-backed delivery.",
+      "VENQOR Studios is led by CEO & Founder Neil Verma, uniting our specialized developer, QA testing, maintenance, creative production, digital marketing, and AI automation teams under one roof.",
     items: [
       {
         name: "Neil Verma",
-        role: "Co-Founder \u2014 Head of Development",
-        rolePill: "HEAD OF DEVELOPMENT",
-        teamPill: "DEV & TESTING TEAMS",
-        focus: "Head of Development \u00B7 Engineering & Testing",
-        desc: "Directs our developer and QA testing teams across all digital platforms. Oversees full-stack MERN architecture, 3D WebGL experiences, mobile applications, and code verification for enterprise reliability.",
+        role: "CEO & Founder \u2014 Owner, VENQOR Studios",
+        rolePill: "CEO & FOUNDER \u00B7 OWNER",
+        teamPill: "FULL STUDIO LEADERSHIP",
+        focus: "CEO & Owner \u00B7 Development, Creative & Growth",
+        desc: "Founder and Owner of VENQOR Studios. Organises and leads the entire studio \u2014 uniting our development, QA testing, maintenance, creative production, digital marketing, and AI automation teams to deliver end-to-end digital growth.",
         image: `${A}/founders/neil-verma.png`,
-        skills: ["Technical Architecture", "Developer Team", "Testing & QA", "Next.js & MERN", "WebGL & 3D", "Flutter & Swift"],
+        skills: ["Studio Leadership", "Business Growth", "Technical Architecture", "Creative Production", "Digital Marketing", "AI Automation"],
         phone: "+91 93066 28339",
         phoneHref: "tel:+919306628339",
         portfolio: "neilverma.world",
         portfolioHref: "https://www.neilverma.world/",
       },
-      {
-        name: "Yojasvi Choudhary",
-        role: "Co-Founder \u2014 Head of Marketing",
-        rolePill: "HEAD OF MARKETING",
-        teamPill: "MARKETING & CARE TEAMS",
-        focus: "Head of Marketing \u00B7 Growth & Operations",
-        desc: "Directs our marketing, brand strategy, and client maintenance teams. Leads market positioning, performance marketing, SEO infrastructure, and long-term care operations to turn digital products into scalable brands.",
-        image: `${A}/founders/yojasvi.png`,
-        skills: ["Marketing Strategy", "Growth Marketing", "Brand Positioning", "Maintenance Team", "SEO Infrastructure", "Client Operations"],
-        phone: "+91 70739 99605",
-        phoneHref: "tel:+917073999605",
-        portfolio: "Start a Project",
-        portfolioHref: "#contact",
-      },
+      // DISABLED 2026-12-08 — re-enable with one instruction (see DISABLED_TEAM_MEMBERS.yojasviChoudhary.founderProfile)
     ],
   },
 
@@ -446,8 +515,8 @@ export const SITE = {
         a: "Yes. Our developer and dedicated maintenance teams handle everything through live deployment and provide long-term care contracts. That includes continuous uptime monitoring, security patches, performance tuning, and agile feature sprints.",
       },
       {
-        q: "Are your websites SEO-compatible?",
-        a: "Every site we build is SEO-compatible by default \u2014 clean semantics, fast Core Web Vitals, structured data, and sitemaps that both Google and AI search can read. We don\u2019t sell SEO as a service, but we build the foundation so you can rank higher.",
+        q: "Are your websites SEO-compatible and do you offer SEO & marketing services?",
+        a: "Yes. Every site we build is SEO-ready by default with clean semantics, fast Core Web Vitals, structured data, and sitemaps. In addition, VENQOR Studios offers dedicated SEO services (website, local, technical, and social media SEO), digital marketing, social media management, and Meta Ads.",
       },
       {
         q: "What tech stack do you use?",
@@ -476,14 +545,14 @@ export const SITE = {
   },
 
   footer: {
-    tagline: "VENQOR Studios \u2014 Websites & Apps That Grow Your Business",
+    tagline: "VENQOR Studios \u2014 Digital Development, Creative & Growth Partner",
     newsletterTitle: "Get notes on 3D, web, and growth",
     newsletterText: "Short, practical notes on building websites and apps that perform \u2014 no spam.",
     emailLabel: "Your Email",
     emailPlaceholder: "email@company.com",
     subscribe: "Subscribe",
     subscribed: "You\u2019re in!",
-    follow: "Follow Us",
+    follow: "Follow Venqor Studios",
     helix: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `${A}/footer/helix-${n}.jpg`),
     copyright: `\u00A9 ${new Date().getFullYear()} VENQOR Studios. All Rights Reserved.`,
     designedBy: null as { label: string; name: string; href: string; avatar: string } | null,

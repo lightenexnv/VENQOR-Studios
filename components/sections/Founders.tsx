@@ -43,8 +43,8 @@ export default function Founders() {
           </p>
         </div>
 
-        {/* Linear Layout: Neil Verma on the left, Yojasvi on the right */}
-        <div className={styles.grid}>
+        {/* Linear Layout: 2-column grid when multiple leaders, single centered card when 1 */}
+        <div className={`${styles.grid} ${f.items.length === 1 ? styles.gridSingle : ""}`}>
           {f.items.map((founder, idx) => {
             const isNeil = idx === 0;
             return (

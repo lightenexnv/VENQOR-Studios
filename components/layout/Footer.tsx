@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { SITE } from "@/content/site";
+import { SERVICE_PAGES } from "@/content/services";
 import RollLink from "@/components/ui/RollLink";
 import FillButton from "@/components/ui/FillButton";
 import { isEmail, submitWeb3Form } from "@/lib/web3forms";
@@ -89,6 +91,20 @@ export default function Footer() {
                 <HelixGallery images={f.helix} />
               </div>
             )}
+
+            <div className={styles.colServices}>
+              <h2 className={`t-13 ${styles.servicesHeading}`}>Services</h2>
+              <nav className={styles.serviceLinks} aria-label="Services">
+                <Link href="/services" className={`t-body15 ${styles.serviceLinkAll}`}>
+                  All Services Hub &rarr;
+                </Link>
+                {SERVICE_PAGES.map((svc) => (
+                  <Link key={svc.slug} href={`/services/${svc.slug}`} className={`t-body15 ${styles.serviceLink}`}>
+                    {svc.navLabel}
+                  </Link>
+                ))}
+              </nav>
+            </div>
 
             <div className={styles.colRight}>
               <nav className={styles.links} aria-label="Footer">

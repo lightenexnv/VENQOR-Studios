@@ -66,6 +66,18 @@
   row-gap: 24px;
   align-items: stretch;
 }
+.gridSingle {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1081px) {
+  .gridSingle .sparkleStage {
+    flex: 0 0 320px;
+    width: 320px;
+  }
+  .gridSingle .metaBox {
+    padding: 32px 36px;
+  }
+}
 
 /* The card is a horizontal card: [Sparkle Portrait] [Details & Buttons] */
 .card {
