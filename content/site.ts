@@ -33,9 +33,9 @@ export const SITE = {
   shortBrand: "VENQOR",
   domain: "https://www.venqor.online",
   meta: {
-    title: "VENQOR Studios \u2014 Digital Development, Creative & Growth Partner",
+    title: "VENQOR Studios \u2014 Web, Apps, Video, Marketing & AI Automation",
     description:
-      "VENQOR Studios is a digital development, creative production, and business growth company. Our developer, QA testing, creative, marketing, and AI automation teams build websites, apps, video, SEO, and automated systems.",
+      "VENQOR Studios: 3D websites, apps, video editing, motion graphics, AI product photography, digital marketing, SEO, social media, Meta Ads & AI automation.",
     keywords: [
       "VENQOR Studios",
       "VENQOR",
