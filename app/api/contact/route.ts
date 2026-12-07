@@ -13,7 +13,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-function renderEmailLayout(opts: { eyebrow: string; bodyHtml: string }): string {
+function renderEmailLayout(opts: { bodyHtml: string }): string {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,12 +32,6 @@ function renderEmailLayout(opts: { eyebrow: string; bodyHtml: string }): string 
               <a href="https://www.venqor.online" style="text-decoration:none;display:block;color:#111111;">
                 <img src="${HEADER_IMAGE_URL}" width="600" alt="VENQOR Studios" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:22px;font-weight:700;letter-spacing:0.12em;color:#111111;text-align:center;" />
               </a>
-            </td>
-          </tr>
-          <!-- Eyebrow Strip -->
-          <tr>
-            <td style="padding:12px 32px;background-color:#111111;font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;line-height:14px;letter-spacing:0.14em;color:#d4d4d8;text-transform:uppercase;">
-              VENQOR STUDIOS &middot; ${escapeHtml(opts.eyebrow)}
             </td>
           </tr>
           <!-- Main Body -->
@@ -174,7 +168,6 @@ export async function POST(req: Request) {
         .filter(Boolean)
         .join("\n"),
       htmlContent: renderEmailLayout({
-        eyebrow: "New Website Inquiry",
         bodyHtml: ownerBodyHtml,
       }),
     });
@@ -213,7 +206,6 @@ export async function POST(req: Request) {
         "https://www.venqor.online",
       ].join("\n"),
       htmlContent: renderEmailLayout({
-        eyebrow: "Inquiry Confirmation",
         bodyHtml: visitorBodyHtml,
       }),
     });
