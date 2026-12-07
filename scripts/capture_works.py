@@ -14,27 +14,33 @@ def capture():
         cdp = context.new_cdp_session(page)
 
         try:
-            page.goto("https://www.nathinteriors.store/", wait_until="domcontentloaded", timeout=25000)
+            page.goto("https://www.kapstich.online/", wait_until="domcontentloaded", timeout=25000)
             time.sleep(5)
+            print("KapStich title:", page.title(), "url:", page.url)
 
-            # Wait up to 45s until the preloader text is completely gone
-            for i in range(90):
-                still_loading = page.evaluate("""() => {
-                    const txt = document.body.innerText || '';
-                    return txt.includes('Loading the 3D walkthrough') || txt.includes('From bare brick to a finished front');
-                }""")
-                if not still_loading:
-                    print(f"Preloader completely gone after {5 + i * 0.5:.1f}s")
-                    break
-                time.sleep(0.5)
-
-            time.sleep(4)
             shot1 = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 90})
-            with open("public/assets/works/nath-interiors-1.jpg", "wb") as f:
+            with open("public/assets/works/kapstich-1.jpg", "wb") as f:
                 f.write(base64.b64decode(shot1["data"]))
-            print("Saved public/assets/works/nath-interiors-1.jpg (3D House Hero)")
+            print("Saved public/assets/works/kapstich-1.jpg")
+
+            target_y = page.evaluate("""() => {
+                const sections = Array.from(document.querySelectorAll('section, main > div'));
+                for (const s of sections) {
+                    const top = Math.round(s.getBoundingClientRect().top + window.scrollY);
+                    if (top > 400 && s.getBoundingClientRect().height > 200) return top;
+                }
+                return Math.round(window.innerHeight * 1.02);
+            }""")
+            print("Scrolling to section 2 y =", target_y)
+            page.evaluate(f"window.scrollTo({{ top: {target_y}, behavior: 'instant' }})")
+            time.sleep(2.5)
+
+            shot2 = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 90})
+            with open("public/assets/works/kapstich-2.jpg", "wb") as f:
+                f.write(base64.b64decode(shot2["data"]))
+            print("Saved public/assets/works/kapstich-2.jpg")
         except Exception as e:
-            print("Nath Interiors error:", e)
+            print("KapStich error:", e)
         finally:
             page.close()
 

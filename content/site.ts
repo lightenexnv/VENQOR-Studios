@@ -94,9 +94,8 @@ export const SITE = {
       icon: `${A}/footer/icon-4.svg`,
     },
     {
-      // PLACEHOLDER_YOUTUBE_URL: exact Venqor Studios YouTube channel URL could not be verified from the repo; replace when confirmed.
-      label: "Venqor Studios on YouTube (URL placeholder)",
-      href: "https://www.youtube.com/",
+      label: "Venqor Studios on YouTube",
+      href: "https://www.youtube.com/@venqorstudios",
       icon: `${A}/footer/youtube.svg`,
     },
   ] as { label: string; href: string; icon: string }[],
@@ -258,7 +257,7 @@ export const SITE = {
     count: "06",
     viewAll: "[VIEW ALL]",
     intro:
-      "Real projects, real outcomes. Led by Kapstitch Online — our primary B2B website built end-to-end with SEO by VENQOR — alongside live store, e-commerce, and portfolio builds.",
+      "Real projects, real outcomes. Led by KapStich Wholesale — our primary B2B clothing manufacturing & wholesale website in Ludhiana built end-to-end with SEO by VENQOR — alongside live store, e-commerce, and portfolio builds.",
     metrics: [
       { value: "25+", label: "Websites Delivered", text: "Websites shipped across industries and countries." },
       { value: "15+", label: "Portfolios Built", text: "Portfolios for founders, creators, and well-known names." },
@@ -266,11 +265,11 @@ export const SITE = {
     ],
     projects: [
       {
-        slug: "kapstitch-online",
-        title: "Kapstitch Online — B2B Website (End-to-End & SEO by VENQOR)",
-        href: "https://www.kapstitch.online/",
-        tags: ["Primary Showcase", "B2B Website", "End-to-End + SEO"],
-        images: [`${A}/services/web-development.jpg`, `${A}/services/brand-strategy.jpg`],
+        slug: "kapstich-online",
+        title: "KapStich Wholesale — B2B Menswear Manufacturer (End-to-End & SEO by VENQOR)",
+        href: "https://www.kapstich.online/",
+        tags: ["Primary Showcase", "B2B Wholesale · Ludhiana", "End-to-End + SEO"],
+        images: [`${A}/works/kapstich-1.jpg`, `${A}/works/kapstich-2.jpg`],
         ratio: 900 / 1440,
       },
       {
