@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 const BREVO_ENDPOINT = "https://api.brevo.com/v3/smtp/email";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const LOGO_URL = "https://www.venqor.online/assets/brand/favicon.png";
+const HEADER_IMAGE_URL = "https://www.venqor.online/assets/brand/email-header.jpg";
 
 function escapeHtml(value: string): string {
   return value
@@ -26,24 +26,18 @@ function renderEmailLayout(opts: { eyebrow: string; bodyHtml: string }): string 
     <tr>
       <td align="center" style="padding:0;">
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e5e5;">
-          <!-- Compact Dark Hero Header -->
+          <!-- Compact Hero Header Banner -->
           <tr>
-            <td style="background-color:#111111;background-image:linear-gradient(135deg,#09090b 0%,#1a1a1a 60%,#111111 100%);padding:28px 32px;height:132px;vertical-align:middle;">
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td style="vertical-align:middle;width:52px;">
-                    <img src="${LOGO_URL}" width="42" height="42" alt="VENQOR Studios" style="display:block;width:42px;height:42px;border-radius:10px;border:1px solid #27272a;" />
-                  </td>
-                  <td style="vertical-align:middle;padding-left:14px;">
-                    <div style="font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:20px;line-height:24px;font-weight:700;letter-spacing:0.14em;color:#ffffff;text-transform:uppercase;">
-                      VENQOR <span style="font-weight:400;color:#d4d4d8;">Studios</span>
-                    </div>
-                    <div style="margin-top:6px;font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;line-height:14px;letter-spacing:0.12em;color:#a1a1aa;text-transform:uppercase;">
-                      ${escapeHtml(opts.eyebrow)}
-                    </div>
-                  </td>
-                </tr>
-              </table>
+            <td style="padding:0;background-color:#f4f4f4;text-align:center;">
+              <a href="https://www.venqor.online" style="text-decoration:none;display:block;color:#111111;">
+                <img src="${HEADER_IMAGE_URL}" width="600" alt="VENQOR Studios" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:22px;font-weight:700;letter-spacing:0.12em;color:#111111;text-align:center;" />
+              </a>
+            </td>
+          </tr>
+          <!-- Eyebrow Strip -->
+          <tr>
+            <td style="padding:12px 32px;background-color:#111111;font-family:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:11px;line-height:14px;letter-spacing:0.14em;color:#d4d4d8;text-transform:uppercase;">
+              VENQOR STUDIOS &middot; ${escapeHtml(opts.eyebrow)}
             </td>
           </tr>
           <!-- Main Body -->
